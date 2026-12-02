@@ -30,7 +30,6 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
-    exclude '**/*'   // tắt test tạm thời
 }
 
 // Tệp jar chạy được: build/libs/shoplite.jar
