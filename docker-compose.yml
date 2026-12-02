@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    volumes:
+      - pgdata_shoplite:/var/lib/postgresql/data
+    networks:
+      - shoplite_net
+
+  api:
+    build: ./app
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "${HTTP_PORT}:8080"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${PG_DB}
+      DB_USER: ${PG_USER}
+      DB_PASSWORD: ${PG_PASSWORD}
+    networks:
+      - shoplite_net
+
+volumes:
+  pgdata_shoplite:
+
+networks:
+  shoplite_net:
+    driver: bridge
